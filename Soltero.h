@@ -8,5 +8,8 @@ protected:
 	vector <Soltero> pretendientes;
 
 public:
+	Soltero(string n, int e, char s) : Persona(n, e, s) {
 
+	}
+	~Soltero();
 };
