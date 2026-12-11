@@ -38,7 +38,7 @@ int main() {
             cin >> edad;
             cout << " Ingrese el sexo [M/F]: ";
             cin >> sexo;
-            cout << " Ingrese los pretendientes de la persona " << endl;
+            cout << " Ingrese el ganado de la persona " << endl;
             cout << " La persona tiene pretendintes [s/n]: ";
             cin >> pretendiente;
 
@@ -61,6 +61,9 @@ int main() {
                     int pos;
                     cout << " Ingrese el indice del pretendiente creado: ";
                     cin >> pos;
+                    for (int i = 0; i << pretendientes.size(); i++) {
+                        pretendientes.at(i);
+                    }
                     cout << " Pretendiente agregado con exito " << endl;
                     cout << " Le desea agregar otro pretendiente [s/n] " << endl;
                     Soltero* p = new Soltero(nombre, edad, sexo);
@@ -79,19 +82,32 @@ int main() {
                     cout << pretendientes.at(i)->getSexo();
                     cout << "" << endl;
                 }
+                int pos;
+                cout << " Ingrese el indice del soltero: ";
+                cin >> pos;
+
             }
             break;
 
         case 3:
             cout << " <=========== LISTA DE ENAMORADOS ============> " << endl;
+            for (int i = 0; i < pretendientes.size(); i++) {
+                Domado* d = dynamic_cast<Domado*>(pretendientes.at(i));
+                if (d != nullptr) {
+                    cout << i << ")" << pretendientes.at(i)->getNombre();
+                    cout << " | " << pretendientes.at(i)->getEdad() << " primaveras | Sexo: ";
+                    cout << pretendientes.at(i)->getSexo();
+                    cout << "" << endl;
+                }
+            }
             break;
 
         case 4:
-
+            ofstream("Solteros vs Domados", ios::app);
             break;
 
         case 5:
-
+            ifstream("Solteros vs Domados", ios::in);
             break;
 
         case 0:

@@ -15,3 +15,9 @@ int Persona::getEdad() {
 void Persona::setEdad(int edad) {
 
 }
+char Persona::getSexo() {
+	return sexo;
+}
+void Persona::setSexo(char sexo) {
+
+}
